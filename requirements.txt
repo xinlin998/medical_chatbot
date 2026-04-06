@@ -1,0 +1,8 @@
+fastapi==0.135.3
+langchain_community==0.4.1
+langchain_core==1.2.26
+langchain_huggingface==1.2.1
+langchain_openai==1.1.12
+pandas==3.0.2
+pydantic==2.12.5
+python-dotenv==1.2.2
