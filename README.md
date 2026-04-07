@@ -41,91 +41,41 @@ uvicorn api.main:app --reload
 
 ## 项目结构
 
-MEDICAL_CHATBOT
-│  .env
-│  requirements.txt
-│  structure.txt
-│  
-├─.idea
-│  │  .gitignore
-│  │  medical_chatbot.iml
-│  │  misc.xml
-│  │  modules.xml
-│  │  workspace.xml
-│  │  
-│  └─inspectionProfiles
-│          profiles_settings.xml
-│          
-├─api
-│  │  main.py
-│  │  routes.py
-│  │  schemas.py
-│  │  
-│  └─__pycache__
-│          main.cpython-313.pyc
-│          routes.cpython-313.pyc
-│          schemas.cpython-313.pyc
-│          
-├─data
-│      儿科.csv
-│      内科.csv
-│      外科.csv
-│      妇产科.csv
-│      男科.csv
-│      肿瘤科.csv
-│      
-├─scripts
-│      build_vector_store.py
-│      
-├─src
-│  │  chatbot.py
-│  │  config.py
-│  │  data_processor.py
-│  │  department_router.py
-│  │  rag_chain.py
-│  │  session_manager.py
-│  │  vector_store_builder.py
-│  │  __init__.py
-│  │  
-│  └─__pycache__
-│          chatbot.cpython-313.pyc
-│          config.cpython-313.pyc
-│          data_processor.cpython-313.pyc
-│          department_router.cpython-313.pyc
-│          rag_chain.cpython-313.pyc
-│          session_manager.cpython-313.pyc
-│          vector_store_builder.cpython-313.pyc
-│          __init__.cpython-313.pyc
-│          
-└─vector_store
-    ├─all_departments
-    │      index.faiss
-    │      index.pkl
-    │      
-    ├─andrology
-    │      index.faiss
-    │      index.pkl
-    │      
-    ├─internal_medicine
-    │      index.faiss
-    │      index.pkl
-    │      
-    ├─obstetrics_and_gynecology
-    │      index.faiss
-    │      index.pkl
-    │      
-    ├─oncology
-    │      index.faiss
-    │      index.pkl
-    │      
-    ├─pediatrics
-    │      index.faiss
-    │      index.pkl
-    │      
-    └─surgery
-            index.faiss
-            index.pkl
-            
+## 项目结构
+```
+medical_chatbot/
+├── .env
+├── requirements.txt
+├── api/
+│   ├── main.py
+│   ├── routes.py
+│   └── schemas.py
+├── data/
+│   ├── 儿科.csv
+│   ├── 内科.csv
+│   ├── 外科.csv
+│   ├── 妇产科.csv
+│   ├── 男科.csv
+│   └── 肿瘤科.csv
+├── scripts/
+│   └── build_vector_store.py
+├── src/
+│   ├── chatbot.py
+│   ├── config.py
+│   ├── data_processor.py
+│   ├── department_router.py
+│   ├── rag_chain.py
+│   ├── session_manager.py
+│   └── vector_store_builder.py
+└── vector_store/
+    ├── all_departments/
+    ├── andrology/
+    ├── internal_medicine/
+    ├── obstetrics_and_gynecology/
+    ├── oncology/
+    ├── pediatrics/
+    └── surgery/
+```
 
 
 
