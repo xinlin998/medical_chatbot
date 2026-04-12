@@ -1,8 +1,14 @@
+datasets==4.8.4
 fastapi==0.135.3
+gradio==6.12.0
+huggingface_hub==1.9.0
 langchain_community==0.4.1
-langchain_core==1.2.26
+langchain_core==1.2.28
 langchain_huggingface==1.2.1
 langchain_openai==1.1.12
 pandas==3.0.2
 pydantic==2.12.5
 python-dotenv==1.2.2
+ragas==0.4.3
+Requests==2.33.1
+transformers==5.5.0

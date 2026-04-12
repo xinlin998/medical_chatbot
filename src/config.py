@@ -1,10 +1,15 @@
-import os
 from dotenv import load_dotenv
 from pathlib import Path
+from huggingface_hub import login
+import os
 
-
+#清华源镜像
+os.environ['HF_ENDPOINT'] = 'https://hf-mirror.com'
 
 load_dotenv()
+
+#加入HFtoken
+login(token=os.getenv('Qwen3Guard-token'))
 
 #路径配置
 BASE_DIR = Path(__file__).parent.parent
@@ -46,4 +51,9 @@ EMBEDDING_CONFIG = {
 RETRIEVAL_CONFIG = {
     'top_k':5,
     'score_threshold':0.5
+}
+
+#安全模型配置
+GUARD_CONFIG = {
+    'model_name':"Qwen/Qwen3Guard-Gen-0.6B"
 }

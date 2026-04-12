@@ -42,3 +42,6 @@ htmlcov/
 
 vector_store/
 *.pkl
+
+#忽略db文件
+*.db

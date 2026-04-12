@@ -73,10 +73,14 @@ class MedicalRAGChain:
         #整理参考来源
         sources = self._extract_sources(retrieved_docs)
 
+        #整理评估案例部分
+        contexts = self._format_eval_docs(retrieved_docs)
+
         return {
             "answer": answer,
             "sources": sources,
             "retrieved_count": len(retrieved_docs),
+            "contexts":contexts
         }
 
     def _format_docs(self,docs:List[Document]) -> str:
@@ -94,6 +98,17 @@ class MedicalRAGChain:
                 f"医生建议摘要：{answer[:300]}..."
             )
         return '\n\n'.join(formatted)
+
+    def _format_eval_docs(self,docs:List[Document]) -> List[str]:
+        "将context部分转为eval_data所需列表形式"
+        formatted = []
+        for i, doc in enumerate(docs, 1):
+            title = doc.metadata.get('title', '')
+            ask = doc.metadata.get('ask', '')
+            answer = doc.metadata.get('answer', '')
+            formatted.append(
+                f"【案例{i}】:{ask[:300]},{answer[:400]}")
+        return formatted
 
     def _extract_sources(self, docs: List[Document]) -> List[dict]:
         """提取参考来源信息"""
